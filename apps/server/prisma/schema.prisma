@@ -17,13 +17,20 @@ enum Role {
   ADMIN
 }
 
+enum MiniatureStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
 model User {
   id        String   @id @default(uuid()) @db.Uuid
   nome      String   @db.VarChar(255)
   email     String   @unique @db.VarChar(255)
   role      Role     @default(USER)
-  createdAt DateTime @default(now()) @db.Timestamptz(6)
-  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+  createdAt  DateTime   @default(now()) @db.Timestamptz(6)
+  updatedAt  DateTime   @updatedAt @db.Timestamptz(6)
+  miniatures Miniature[]
 
   @@map("users")
 }
@@ -32,8 +39,29 @@ model Category {
   id        String   @id @default(uuid()) @db.Uuid
   name      String   @unique @db.VarChar(255)
   slug      String   @unique @db.VarChar(255)
-  createdAt DateTime @default(now()) @db.Timestamptz(6)
-  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+  createdAt  DateTime   @default(now()) @db.Timestamptz(6)
+  updatedAt  DateTime   @updatedAt @db.Timestamptz(6)
+  miniatures Miniature[]
 
   @@map("categories")
+}
+
+model Miniature {
+  id          String          @id @default(uuid()) @db.Uuid
+  autorId     String          @map("autor_id") @db.Uuid
+  categoryId  String          @map("category_id") @db.Uuid
+  slug        String          @unique @db.VarChar(255)
+  titulo      String          @db.VarChar(255)
+  marca       String          @db.VarChar(255)
+  modelo      String          @db.VarChar(255)
+  escala      Int             @db.SmallInt
+  descricao   String          @db.Text
+  status      MiniatureStatus @default(DRAFT)
+  publicadoEm DateTime?       @map("publicado_em") @db.Timestamptz(6)
+  createdAt   DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime        @updatedAt @map("updated_at") @db.Timestamptz(6)
+  autor       User            @relation(fields: [autorId], references: [id], onDelete: Restrict)
+  category    Category        @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  @@map("miniatures")
 }
