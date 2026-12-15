@@ -1,3 +1,45 @@
+# Minitrucks
+
+Website de miniaturas de caminhões que exibem modelos detalhados para visitação. Sem e-commerce nesta fase.
+
+## Estrutura
+
+- Monorepo com pnpm: `apps/server` (API), `apps/web` (Front-end)
+- Gerenciador de pacotes: **pnpm** (não usar npm/yarn)
+
+## Estrutura do website
+
+- HomePage - seções: header, hero, nossas miniaturas, quem somos, call to action, footer
+- MiniaturaPage - header, fotos miniatura, detalhes miniatura, descrição miniatura, call to action, footer
+- SobreNósPage - header, fotos equipe, descrição equipe, call to action, footer
+- Login - apenas para admin
+- 404 - página de erro
+
+## Padrões de desenvolvimento
+
+- Arquitetura modular: cada módulo deve ter seu próprio diretório com arquivos de rotas, controladores, serviços e testes
+- Arquitetura atomica: componentes devem ser pequenos, reutilizáveis e isolados
+- Dry: não repetir código, criar funções utilitárias quando necessário
+- Single Responsibility Principle: cada função deve ter uma única responsabilidade
+
+## Comandos
+
+- Instalar: `pnpm install`
+- Rodar servidor: `pnpm dev`
+- Rodar Lint: `pnpm lint`
+- Rodar formatação: `pnpm format`
+
+## Segurança
+
+- Nunca commitar `.env` nem colar senhas/URLs de conexão em arquivos versionados
+- Nunca expor senhas em código, usar variáveis de ambiente
+
+## Estilo
+
+- TypeScript estrito; validação com Zod
+- Mudanças pequenas e pontuais: não reescrever arquivos inteiros sem necessidade
+- Commitar mudanças pequenas e frequentes, não grandes mudanças de uma vez
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
