@@ -7,6 +7,11 @@ Website de miniaturas de caminhões que exibem modelos detalhados para visitaç�
 - Monorepo com pnpm: `apps/server` (API), `apps/web` (Front-end)
 - Gerenciador de pacotes: **pnpm** (não usar npm/yarn)
 
+## Arquitetura do servidor
+
+- Modular: cada módulo deve ter seu próprio diretório com arquivos de rotas, controladores, serviços e testes
+- Atomica: componentes devem ser pequenos, reutilizáveis e isolados
+
 ## Comandos
 
 - Instalar: `pnpm install`
