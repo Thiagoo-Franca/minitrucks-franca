@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { UsersModule } from './modules/users/users.module.js';
+import { MiniaturesModule } from './modules/miniatures/miniatures.module.js';
 
 @Module({
   imports: [
@@ -10,6 +11,7 @@ import { UsersModule } from './modules/users/users.module.js';
     }),
     PrismaModule,
     UsersModule,
+    MiniaturesModule,
   ],
 })
 export class AppModule {}
