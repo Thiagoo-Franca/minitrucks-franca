@@ -16,6 +16,8 @@
     "start:debug": "nest start --debug --watch --env-file .env",
     "start:prod": "node dist/main.js",
     "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev --config prisma7.config.ts",
+    "db:migrate:deploy": "prisma migrate deploy --config prisma7.config.ts",
     "lint": "oxlint --type-aware src/ test/",
     "test": "vitest run",
     "test:watch": "vitest",
