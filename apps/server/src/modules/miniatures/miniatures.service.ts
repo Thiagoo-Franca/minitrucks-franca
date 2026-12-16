@@ -5,13 +5,13 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { MiniatureStatus, Prisma } from '../../generated/prisma/client.js';
+import { nextAvailableSlug, slugify } from '../../common/slug.js';
 import {
   toMiniatureResponseDto,
   type MiniatureResponseDto,
 } from './dto/miniature-response.dto.js';
 import type { CreateMiniatureDto } from './dto/create-miniature.dto.js';
 import type { UpdateMiniatureDto } from './dto/update-miniature.dto.js';
-import { nextAvailableSlug, slugify } from './miniature-slug.js';
 import { MiniaturesRepository } from './miniatures.repository.js';
 
 const MAX_SLUG_GENERATION_ATTEMPTS = 3;
@@ -102,7 +102,7 @@ export class MiniaturesService {
   }
 
   private async generateUniqueSlug(titulo: string): Promise<string> {
-    const base = slugify(titulo);
+    const base = slugify(titulo, 'miniatura');
     const existingSlugs = await this.miniaturesRepository.findSlugs(base);
     return nextAvailableSlug(base, existingSlugs);
   }
