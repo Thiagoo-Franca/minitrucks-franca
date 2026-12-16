@@ -1,15 +1,22 @@
-# Minitrucks
+# Minitrucks - server
 
-Website de miniaturas de caminhões que exibem modelos detalhados para visitação. Sem e-commerce nesta fase.
+Website de miniaturas de caminhões que exibem modelos detalhados para visitação. O sistema conta com um painel administrativo para cadastro de miniaturas, fotos e descrição. Conta com sistema de autenticação para o painel administrativo. O front-end é feito em Next.js e o back-end em Nest.js.
 
 ## Estrutura
 
 - Monorepo com pnpm: `apps/server` (API), `apps/web` (Front-end)
 - Gerenciador de pacotes: **pnpm** (não usar npm/yarn)
 
-## Arquitetura do servidor
+## Arquitetura
 
 - Modular: cada módulo deve ter seu próprio diretório com arquivos de rotas, controladores, serviços e testes
+  Exemplo:
+  src/modules/miniatures/
+  ___miniatures.module.ts
+  ___miniatures.controller.ts
+  ___miniatures.service.ts
+  ___dto/
+  ___miniatures.service.spec.ts
 - Atomica: componentes devem ser pequenos, reutilizáveis e isolados
 
 ## Comandos
@@ -30,7 +37,7 @@ Website de miniaturas de caminhões que exibem modelos detalhados para visitaç�
 - IDs: `String @id @default(uuid()) @db.Uuid`
 - Datas: `DateTime @db.Timestamptz(6)`, com `createdAt` e `updatedAt`
 - Tabelas em snake_case plural via `@@map("categories")`; colunas compostas via `@map`
-- Nomes de models e campos em <inglês | português>, de forma consistente
+- Nomes de models e campos em inglês, de forma consistente
 - Enums para valores ligados à lógica do código (role, status); tabela para conteúdo (categoria)
 
 ## Regras de domínio
@@ -43,8 +50,10 @@ Website de miniaturas de caminhões que exibem modelos detalhados para visitaç�
 
 - Nunca commitar `.env` nem colar senhas/URLs de conexão em arquivos versionados
 - Variáveis de banco nunca com prefixo `NEXT_PUBLIC_`
+- Nunca usar type `any`, use unknown e faça narrowing
 
 ## Estilo
 
 - TypeScript estrito; validação com Zod
+- Auth via JWT, com refresh token e cookies HttpOnly
 - Mudanças pequenas e pontuais: não reescrever arquivos inteiros sem necessidade

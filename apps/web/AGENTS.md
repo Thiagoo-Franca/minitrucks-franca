@@ -1,6 +1,6 @@
-# Minitrucks
+# Minitrucks - web
 
-Website de miniaturas de caminhões que exibem modelos detalhados para visitação. Sem e-commerce nesta fase.
+Website de miniaturas de caminhões que exibem modelos detalhados para visitação. O sistema conta com um painel administrativo para cadastro de miniaturas, fotos e descrição. Conta com sistema de autenticação para o painel administrativo. O front-end é feito em Next.js e o back-end em Nest.js.
 
 ## Estrutura
 
@@ -9,18 +9,20 @@ Website de miniaturas de caminhões que exibem modelos detalhados para visitaç�
 
 ## Estrutura do website
 
-- HomePage - seções: header, hero, nossas miniaturas, quem somos, call to action, footer
+- HomePage - header, hero, nossas miniaturas, quem somos, call to action, footer
 - MiniaturaPage - header, fotos miniatura, detalhes miniatura, descrição miniatura, call to action, footer
 - SobreNósPage - header, fotos equipe, descrição equipe, call to action, footer
-- Login - apenas para admin
-- 404 - página de erro
+- Login - formulário de login
+- 404 - Página não encontrada
 
-## Padrões de desenvolvimento
+## Arquitetura do front
 
-- Arquitetura modular: cada módulo deve ter seu próprio diretório com arquivos de rotas, controladores, serviços e testes
-- Arquitetura atomica: componentes devem ser pequenos, reutilizáveis e isolados
-- Dry: não repetir código, criar funções utilitárias quando necessário
-- Single Responsibility Principle: cada função deve ter uma única responsabilidade
+- Modular: cada funcionalidade vive em `src/modules/<nome>/` com `components/`, `hooks/`, `services/`, `schemas/`, `types/` e um `index.ts` como API pública
+- `src/app/` contém apenas rotas, layouts e metadata; a lógica fica nos módulos
+- Um módulo só importa de outro pelo `index.ts` dele, nunca por caminho interno
+- Módulos não importam de `app/`
+- Componentes usados por mais de um módulo vão para `src/components/shared/`; primitivos de UI ficam em `src/components/ui/` (shadcn)
+- Atômica: componentes pequenos, isolados e reutilizáveis dentro de cada módulo
 
 ## Comandos
 
@@ -28,17 +30,34 @@ Website de miniaturas de caminhões que exibem modelos detalhados para visitaç�
 - Rodar servidor: `pnpm dev`
 - Rodar Lint: `pnpm lint`
 - Rodar formatação: `pnpm format`
+- Rodar tscheck: `pnpm tsc`
+- Rodar testes: `pnpm test`
+- Rodar build: `pnpm build`
 
 ## Segurança
 
 - Nunca commitar `.env` nem colar senhas/URLs de conexão em arquivos versionados
 - Nunca expor senhas em código, usar variáveis de ambiente
+- Nunca use type `any`, sempre tipar corretamente
 
 ## Estilo
 
 - TypeScript estrito; validação com Zod
 - Mudanças pequenas e pontuais: não reescrever arquivos inteiros sem necessidade
 - Commitar mudanças pequenas e frequentes, não grandes mudanças de uma vez
+- Use toast (sonner, do shadcn/ui) para mostrar mensagens de sucesso/erro para o usuário, não alert() nem console.log()
+
+## Git
+
+- Sempre criar branch para cada feature/bugfix, nunca trabalhar direto na main
+- Padrão de commit
+  - feat: nova funcionalidade
+  - fix: correção de bug
+  - refactor: refatoração de código
+  - docs: documentação
+  - chore: tarefas de manutenção (ex: atualizar dependências)
+- Antes de commitar: `pnpm format && pnpm lint && pnpm test && pnpm tsc`
+- Formato: `git commit -m "feat(auth): adiciona formulário de login"`
 
 <!-- BEGIN:nextjs-agent-rules -->
 

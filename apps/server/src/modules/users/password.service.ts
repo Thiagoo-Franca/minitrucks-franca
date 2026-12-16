@@ -8,4 +8,8 @@ export class PasswordService {
   hash(password: string): Promise<string> {
     return bcrypt.hash(password, this.saltRounds);
   }
+
+  verify(password: string, hash: string): Promise<boolean> {
+    return bcrypt.compare(password, hash);
+  }
 }
