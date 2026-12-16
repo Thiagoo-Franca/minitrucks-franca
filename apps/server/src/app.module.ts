@@ -9,6 +9,7 @@ import { CategoriesModule } from './modules/categories/categories.module.js';
 import { MidiasModule } from './modules/midias/midias.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
 import { JwtAuthGuard } from './modules/auth/guards/jwt-auth.guard.js';
+import { AuthorizationGuard } from './modules/auth/guards/authorization.guard.js';
 
 @Module({
   imports: [
@@ -37,6 +38,10 @@ import { JwtAuthGuard } from './modules/auth/guards/jwt-auth.guard.js';
     {
       provide: APP_GUARD,
       useClass: JwtAuthGuard,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: AuthorizationGuard,
     },
   ],
 })
