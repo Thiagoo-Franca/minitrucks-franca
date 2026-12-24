@@ -37,6 +37,12 @@ export class UsersRepository {
     });
   }
 
+  findByEmail(email: string) {
+    return this.prisma.user.findUnique({
+      where: { email },
+    });
+  }
+
   update(id: string, data: UpdateUserDto): Promise<UserRecord> {
     return this.prisma.user.update({
       where: { id },

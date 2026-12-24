@@ -7,5 +7,6 @@ import { PasswordService } from './password.service.js';
 @Module({
   controllers: [UsersController],
   providers: [UsersService, UsersRepository, PasswordService],
+  exports: [UsersService, UsersRepository, PasswordService],
 })
 export class UsersModule {}
